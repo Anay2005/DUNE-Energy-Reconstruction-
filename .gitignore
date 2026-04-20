@@ -1,0 +1,11 @@
+# Ignore ROOT data files
+*.root
+
+# Ignore ROOT compiled shared objects and dictionaries
+*.so
+*.d
+*.pcm
+*.bak
+
+# Ignore the TMVA dataset folder
+dataset/
