@@ -91,14 +91,14 @@ void Traintestresidual() {
 
     // Load training files
     std::cout << "\nLoading TRAINING files (CAF_FHC_90*)..." << std::endl;
-    SpectrumLoader trainLoader("/scratch/dune/DuneSchool/CAFs/NDLAr/CAF_FHC_90*.root");
+    SpectrumLoader trainLoader("/scratch/dune/DuneSchool/CAFs/NDLAr/CAF_FHC_90[0-7]*.root");
     Spectrum sTrain(trainLoader, axRes, kIsCC0Pi);
     trainLoader.Go();
 
     // Load test files (must be different from training -- 9* matches many files,
     // 90* is a subset used for training, so use 91*-99* for test to guarantee no overlap)
-    std::cout << "Loading TEST files (CAF_FHC_9*)..." << std::endl;
-    SpectrumLoader testLoader("/scratch/dune/DuneSchool/CAFs/NDLAr/CAF_FHC_9*.root");
+    std::cout << "Loading TEST files (CAF_FHC_90[8-9]*)..." << std::endl;
+    SpectrumLoader testLoader("/scratch/dune/DuneSchool/CAFs/NDLAr/CAF_FHC_90[8-9]*.root");
     Spectrum sTest(testLoader, axRes, kIsCC0Pi);
     testLoader.Go();
 

@@ -109,7 +109,7 @@ void EvaluateBDT() {
     });
 
     const Cut kIsCC0Pi([](const caf::SRProxy* sr) {
-        // The "Bouncer at the door"
+
         if (std::isnan(sr->Ev_reco) || sr->Ev_reco <= 0.) return false;
         if (std::isnan(sr->Elep_reco) || sr->Elep_reco < 0.106) return false;
         if (std::isnan(sr->theta_reco)) return false;
@@ -118,17 +118,15 @@ void EvaluateBDT() {
         return sr->LepPDG == 13 && sr->nP >= 1 && totPions == 0;
     });
 
-    // =========================================================
-    // 3. FILL SPECTRA AND DRAW
-    // =========================================================
+    // FILL SPECTRA AND DRAW
     const Binning binsE = Binning::Simple(40, 0, 10);
     const HistAxis axTrue("Neutrino Energy (GeV)", binsE, kTrueEnergy);
     const HistAxis axBDT("Neutrino Energy (GeV)", binsE, kBDTEnergy);
     const HistAxis axQE("Neutrino Energy (GeV)", binsE, kEQE);
     const HistAxis axCalo("Neutrino Energy (GeV)", binsE, kConservedEReco);
 
-    // FIX: Using the NDLAr dataset!
-    const std::string NDLAR_FHC = "/scratch/dune/DuneSchool/CAFs/NDLAr/CAF_FHC_9*.root";
+    // Using the NDLAr dataset!
+    const std::string NDLAR_FHC = "/scratch/dune/DuneSchool/CAFs/NDLAr/CAF_FHC_90[8-9]*.root";
     SpectrumLoader loader(NDLAR_FHC);
 
     Spectrum sTrue(loader, axTrue, kIsCC0Pi);

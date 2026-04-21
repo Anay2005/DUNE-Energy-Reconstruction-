@@ -140,8 +140,8 @@ void train_energy_BDT() {
     // provides better calorimetric energy measurements for hadrons. The BDT needs
     // accurate proton and pion energy values as inputs, and liquid argon stops these
     // particles inside the detector so their full energy is measured.
-    // Training on 90* files; evaluation will use separate 9* files.
-    const std::string NDLAR_FHC = "/scratch/dune/DuneSchool/CAFs/NDLAr/CAF_FHC_90*.root";
+    // Training on 90[0-7]* files; evaluation will use separate 9* files.
+    const std::string NDLAR_FHC = "/scratch/dune/DuneSchool/CAFs/NDLAr/CAF_FHC_90[0-7]*.root";
     SpectrumLoader loader(NDLAR_FHC);
     
     // The Spectrum is just a wrapper to make CAFAna call our kFillMLTree Var on every
