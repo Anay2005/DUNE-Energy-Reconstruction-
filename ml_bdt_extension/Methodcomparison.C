@@ -1,4 +1,4 @@
-// To run this: cafe MethodComparison.C
+// To run this: cafe Methodcomparison.C
 //
 // Compares the calorimetric, QE and BDT energy estimates on the same events.
 // Plots the energy spectra, the residuals, and the bias and RMS per energy bin.

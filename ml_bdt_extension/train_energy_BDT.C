@@ -1,4 +1,4 @@
-// To run this, type: cafe TrainEnergyBDT.C
+// To run this, type: cafe train_energy_BDT.C
 
 #include "CAFAna/Core/SpectrumLoader.h"
 #include "CAFAna/Core/Spectrum.h"
@@ -140,7 +140,7 @@ void train_energy_BDT() {
     // provides better calorimetric energy measurements for hadrons. The BDT needs
     // accurate proton and pion energy values as inputs, and liquid argon stops these
     // particles inside the detector so their full energy is measured.
-    // Training on 90[0-7]* files; evaluation will use separate 9* files.
+    // Training uses files 90[0-7]*. Testing uses files 90[8-9]*.
     const std::string NDLAR_FHC = "/scratch/dune/DuneSchool/CAFs/NDLAr/CAF_FHC_90[0-7]*.root";
     SpectrumLoader loader(NDLAR_FHC);
     

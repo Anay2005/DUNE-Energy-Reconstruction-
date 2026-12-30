@@ -14,6 +14,22 @@ Due to complex nuclear effects (such as Final State Interactions and pion absorp
 * Engineered relevant features from the reconstructed detector data to train the model to recognize events with missing hadronic energy.
 * Validated the model against an independent test set, proving a significant reduction in reconstruction bias compared to traditional methods.
 
+## Results
+
+| Method | Average error | Spread (RMS) |
+|---|---:|---:|
+| Calorimetric formula | 26% too low | 27% |
+| Quasi-elastic formula | 28% too low | 35% |
+| **BDT, on test files** | **2% too high** | **22%** |
+
+The two formulas need no training, so their numbers use a larger set of files.
+The BDT was scored only on files kept out of training.
+
+![BDT error on training files and on test files](plots_and_results/TrainTest_Residuals.png)
+
+*The error looks the same on the training and test files, so there is no sign
+of overfitting.*
+
 ## Repository Structure
 * `/ml_bdt_extension/`: Custom Machine Learning pipeline (BDT training, evaluation, and residual analysis).
 * `/baseline_analysis/`: Foundational CAFAna scripts for traditional energy reconstruction and interaction mode breakdowns.
@@ -30,6 +46,10 @@ To run the scripts in this repository, you must have the following High-Energy P
 
 ## How to Run
 
+These scripts need the DUNE simulation files and the CAFAna software on the
+University of Edinburgh cluster, so they will not run from this repository
+alone. The results are saved in `plots_and_results/`.
+
 ### 1. Running the Baseline Analytic Reconstructions
 The baseline analysis utilizes standard CAFAna `cafe` commands to parse the simulation data and plot the traditional reconstruction methods.
 
@@ -38,6 +58,21 @@ To execute an interaction mode breakdown or analytic comparison:
 # Execute the base exercises
 cafe baseline_analysis/Exercise1.C
 cafe baseline_analysis/Exercise2.C
+```
 
-# Execute the analytic method comparison
-cafe baseline_analysis/Methodcomparison.C
+### 2. Running the Machine Learning Model
+Train the model first, because the other scripts need its saved weights.
+
+```bash
+# Train the model
+cafe ml_bdt_extension/train_energy_BDT.C
+
+# Test it on files kept out of training
+cafe ml_bdt_extension/EvaluateBDT.C
+
+# Check for overfitting
+cafe ml_bdt_extension/Traintestresidual.C
+
+# Compare it with the two formulas (these files include the training files)
+cafe ml_bdt_extension/Methodcomparison.C
+```

@@ -1,5 +1,5 @@
 // To run this: cafe EvaluateBDT.C
-// Make sure you have run TrainEnergyBDT.C first so the .xml weights exist!
+// Make sure you have run train_energy_BDT.C first so the .xml weights exist!
 
 #include "CAFAna/Core/SpectrumLoader.h"
 #include "CAFAna/Core/Spectrum.h"
