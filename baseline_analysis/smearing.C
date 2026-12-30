@@ -45,9 +45,7 @@ void smearing() {
   const std::string NDLAR_FHC = "/scratch/dune/DuneSchool/CAFs/NDLAr/CAF_FHC_9*.root";
   SpectrumLoader loader(NDLAR_FHC);
 
-  // =========================================================
   // 1. THE REALISTIC CUT: CC0pi
-  // =========================================================
   const Cut kIsCC0Pi([](const caf::SRProxy* sr) {
       // The "Bouncer at the door": Reject failed detector reconstructions!
       // NOTE: We no longer check Ev_reco because it is often blank in NDLAr files.
@@ -59,9 +57,7 @@ void smearing() {
       return sr->LepPDG == 13 && sr->nP >= 1 && totPions == 0;
   });
 
-  // =========================================================
   // 2. DEFINE RECONSTRUCTION VARIABLES
-  // =========================================================
   const Var kEQE([](const caf::SRProxy* sr) {
       return QEFormula(sr->Elep_reco, cos(sr->theta_reco));
   });
@@ -86,9 +82,7 @@ void smearing() {
       return (reco - sr->Ev) / sr->Ev;
   });
 
-  // =========================================================
   // 3. SET UP AXES & SPECTRA (1D and 2D)
-  // =========================================================
   const Binning binsE = Binning::Simple(40, 0, 10);
   const Binning binsRes = Binning::Simple(50, -1.0, 1.0);
 
@@ -110,9 +104,7 @@ void smearing() {
   loader.Go();
   const double pot = 1e20;
 
-  // =========================================================
   // 4. DRAW: SMEARING MATRIX (QE FORMULA)
-  // =========================================================
   TCanvas *c1 = new TCanvas("c1", "Smearing Matrix QE", 850, 600);
   c1->SetRightMargin(0.15); // Widen margin for the color bar label
   
@@ -127,9 +119,7 @@ void smearing() {
   line->Draw();
   c1->SaveAs("Smear_QE.png");
 
-  // =========================================================
   // 5. DRAW: SMEARING MATRIX (CALORIMETRIC)
-  // =========================================================
   TCanvas *c2 = new TCanvas("c2", "Smearing Matrix Calo", 850, 600);
   c2->SetRightMargin(0.15); // Widen margin for the color bar label
   
@@ -140,9 +130,7 @@ void smearing() {
   line->Draw(); 
   c2->SaveAs("Smear_Calo.png");
 
-  // =========================================================
   // 6. DRAW: 1D FRACTIONAL RESOLUTION
-  // =========================================================
   TCanvas *c3 = new TCanvas("c3", "Fractional Resolution", 800, 600);
   TH1D *hResQE = sResQE.ToTH1(pot, kRed+1);
   TH1D *hResCalo = sResCalo.ToTH1(pot, kOrange+1);

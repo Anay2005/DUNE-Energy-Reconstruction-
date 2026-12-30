@@ -42,9 +42,7 @@ double QEFormula(double Emu, double cosmu) {
 void EvaluateBDT() {
     std::cout << "Loading Trained BDT Model..." << std::endl;
 
-    // =========================================================
     // 1. SET UP THE TMVA READER
-    // =========================================================
     TMVA::Reader* reader = new TMVA::Reader("!Color:!Silent");
 
     float fMuonE, fMuonAngle, fMuonPt, fRecoP, fTotalHad, fFracP, fFracPi;
@@ -59,9 +57,7 @@ void EvaluateBDT() {
 
     reader->BookMVA("BDTG", "dataset/weights/DuneEnergyReco_BDTG.weights.xml");
 
-    // =========================================================
     // 2. DEFINE CAFAna VARIABLES
-    // =========================================================
     
     const Var kBDTEnergy([&](const caf::SRProxy* sr) {
         // The "Bouncer at the door"

@@ -57,9 +57,7 @@ double QEFormula(double Emu, double cosmu) {
 void Methodcomparison() {
     std::cout << "=== Method Comparison on Identical Events ===" << std::endl;
 
-    // ------------------------------------------------------------------
     // Load the trained BDT model
-    // ------------------------------------------------------------------
     TMVA::Reader* reader = new TMVA::Reader("!Color:!Silent");
 
     float fMuonE, fMuonAngle, fMuonPt, fRecoP, fTotalHad, fFracP, fFracPi;
@@ -74,10 +72,8 @@ void Methodcomparison() {
 
     reader->BookMVA("BDTG", "dataset/weights/DuneEnergyReco_BDTG.weights.xml");
 
-    // ------------------------------------------------------------------
     // Lambda: compute the BDT prediction for a given event by filling the
     // TMVA reader's variables. Returns -999 for events that fail quality cuts.
-    // ------------------------------------------------------------------
     auto getBDT = [&](const caf::SRProxy* sr) -> double {
         if (std::isnan(sr->Elep_reco) || sr->Elep_reco < M_MU) return -999.0;
         if (std::isnan(sr->theta_reco)) return -999.0;
@@ -107,10 +103,8 @@ void Methodcomparison() {
         return (double)reader->EvaluateRegression("BDTG")[0];
     };
 
-    // ------------------------------------------------------------------
     // CC0pi cut applied identically to all three methods so they see the
     // same events (no muon above rest mass -> event rejected for all).
-    // ------------------------------------------------------------------
     const Cut kIsCC0Pi([](const caf::SRProxy* sr) {
         if (std::isnan(sr->Elep_reco) || sr->Elep_reco < M_MU) return false;
         if (std::isnan(sr->theta_reco)) return false;
@@ -119,9 +113,7 @@ void Methodcomparison() {
         return sr->LepPDG == 13 && sr->nP >= 1 && totPions == 0;
     });
 
-    // ------------------------------------------------------------------
     // Prediction variables (one per method)
-    // ------------------------------------------------------------------
     const Var kCaloPred([](const caf::SRProxy* sr) {
         return sr->Elep_reco + sr->eRecoP + M_P - M_N + E_B;
     });
@@ -153,9 +145,7 @@ void Methodcomparison() {
         return (pred - sr->Ev) / sr->Ev;
     });
 
-    // ------------------------------------------------------------------
     // Binning
-    // ------------------------------------------------------------------
     const Binning binsE     = Binning::Simple(50, 0, 10);    // 0-10 GeV, 200 MeV bins
     const Binning binsRes   = Binning::Simple(80, -1.0, 1.0); // fractional residual
 
@@ -175,9 +165,7 @@ void Methodcomparison() {
     const HistAxis ax2DResQE  ("residual", binsRes, kQERes);
     const HistAxis ax2DResBDT ("residual", binsRes, kBDTRes);
 
-    // ------------------------------------------------------------------
     // Run the event loop ONCE -- all spectra are filled from the same events
-    // ------------------------------------------------------------------
     const std::string NDLAR_TEST = "/scratch/dune/DuneSchool/CAFs/NDLAr/CAF_FHC_9*.root";
     SpectrumLoader loader(NDLAR_TEST);
 
@@ -197,10 +185,8 @@ void Methodcomparison() {
     loader.Go();
     const double pot = 1e20;
 
-    // ==================================================================
     // PLOT 1: Energy spectrum comparison on identical events (FIX i)
     // X-axis truncated to 0-10 GeV with explicit axis labels.
-    // ==================================================================
     TCanvas *c1 = new TCanvas("c1", "Spectrum Comparison", 900, 650);
     c1->SetLeftMargin(0.13);
     c1->SetBottomMargin(0.13);
@@ -236,10 +222,8 @@ void Methodcomparison() {
 
     c1->SaveAs("Comparison_Spectra.png");
 
-    // ==================================================================
     // PLOT 2: Residual overlay - all three methods on IDENTICAL events
     // (FIX iv, shape comparison)
-    // ==================================================================
     TCanvas *c2 = new TCanvas("c2", "Residual Overlay", 900, 650);
     c2->SetLeftMargin(0.13);
     c2->SetBottomMargin(0.13);
@@ -280,11 +264,9 @@ void Methodcomparison() {
 
     c2->SaveAs("Comparison_Residuals.png");
 
-    // ==================================================================
     // PLOT 3: Per-bin RMS and bias (FIX iv, numerical)
     // Project the 2D (residual, true E) histogram into slices of true E
     // and compute mean (bias) and RMS in each slice for each method.
-    // ==================================================================
     TH2 *h2Calo = s2DCalo.ToTH2(pot);
     TH2 *h2QE   = s2DQE  .ToTH2(pot);
     TH2 *h2BDT  = s2DBDT .ToTH2(pot);
@@ -374,12 +356,10 @@ void Methodcomparison() {
 
     c3->SaveAs("Comparison_BinStats.png");
 
-    // ==================================================================
     // PLOT 4: Physics-range residuals (FIX vi)
     // Restrict to events with true E in [1, 5] GeV (the DUNE beam core)
     // to see whether regression-to-the-mean affects the in-beam events
     // or only rare outliers above ~5 GeV.
-    // ==================================================================
 
     // Build a restricted residual spectrum: only fill if 1 < E_true < 5
     const Cut kInBeamRange = kIsCC0Pi && Cut([](const caf::SRProxy* sr) {
