@@ -47,7 +47,7 @@ void smearing() {
 
   // 1. THE REALISTIC CUT: CC0pi
   const Cut kIsCC0Pi([](const caf::SRProxy* sr) {
-      // The "Bouncer at the door": Reject failed detector reconstructions!
+      // Skip events with failed reconstruction
       // NOTE: We no longer check Ev_reco because it is often blank in NDLAr files.
       // We only check if the muon is valid!
       if (std::isnan(sr->Elep_reco) || sr->Elep_reco < 0.106) return false;

@@ -60,7 +60,7 @@ void EvaluateBDT() {
     // 2. DEFINE CAFAna VARIABLES
     
     const Var kBDTEnergy([&](const caf::SRProxy* sr) {
-        // The "Bouncer at the door"
+        // Skip events with failed reconstruction
         if (std::isnan(sr->Ev_reco) || sr->Ev_reco <= 0.) return -999.0;
         if (std::isnan(sr->Elep_reco) || sr->Elep_reco < 0.106) return -999.0;
         if (std::isnan(sr->theta_reco)) return -999.0;
@@ -94,7 +94,7 @@ void EvaluateBDT() {
     const Var kEQE([](const caf::SRProxy* sr) { return QEFormula(sr->Elep_reco, cos(sr->theta_reco)); });
     
     const Var kConservedEReco([](const caf::SRProxy* sr) {
-        // The "Bouncer at the door"
+        // Skip events with failed reconstruction
         if (std::isnan(sr->Ev_reco) || sr->Ev_reco <= 0.) return -999.0;
         if (std::isnan(sr->Elep_reco) || sr->Elep_reco < 0.106) return -999.0;
         if (std::isnan(sr->eRecoP)) return -999.0;

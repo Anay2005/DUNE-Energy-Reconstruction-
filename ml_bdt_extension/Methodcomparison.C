@@ -1,16 +1,10 @@
 // To run this: cafe MethodComparison.C
 //
-// This script addresses marker fixes (i), (iv), and (vi) from the ML section feedback:
-//   (i)  Produces the BDT comparison plot with x-axis restricted to 0-10 GeV
-//        and explicit axis labels.
-//   (iv) Runs calorimetric, QE, and BDT methods on IDENTICAL events in a single
-//        event loop, then computes per-event RMS and bias in true-energy bins.
-//   (vi) Produces a residual distribution restricted to the physics range
-//        (true E in [1, 5] GeV) to check whether regression-to-the-mean affects
-//        the in-beam events or only rare outliers.
+// Compares the calorimetric, QE and BDT energy estimates on the same events.
+// Plots the energy spectra, the residuals, and the bias and RMS per energy bin.
 //
 // Requires: trained BDT weights at dataset/weights/DuneEnergyReco_BDTG.weights.xml
-// Input: ND-LAr CC0pi test files (never seen during training)
+// Input: ND-LAr CC0pi files, including the training files
 
 #include "CAFAna/Core/SpectrumLoader.h"
 #include "CAFAna/Core/Spectrum.h"
@@ -185,7 +179,7 @@ void Methodcomparison() {
     loader.Go();
     const double pot = 1e20;
 
-    // PLOT 1: Energy spectrum comparison on identical events (FIX i)
+    // Plot 1: energy spectra on the same events
     // X-axis truncated to 0-10 GeV with explicit axis labels.
     TCanvas *c1 = new TCanvas("c1", "Spectrum Comparison", 900, 650);
     c1->SetLeftMargin(0.13);
@@ -199,7 +193,6 @@ void Methodcomparison() {
     for (auto h : {hTrue, hCalo, hQE, hBDT}) h->SetLineWidth(2);
     hBDT->SetLineStyle(2);
 
-    // FIX APPLIED HERE: std::max
     double maxY = std::max({hTrue->GetMaximum(), hCalo->GetMaximum(),
                             hQE->GetMaximum(),   hBDT->GetMaximum()});
     hTrue->SetMaximum(maxY * 1.25);
@@ -222,8 +215,7 @@ void Methodcomparison() {
 
     c1->SaveAs("Comparison_Spectra.png");
 
-    // PLOT 2: Residual overlay - all three methods on IDENTICAL events
-    // (FIX iv, shape comparison)
+    // Plot 2: residuals on the same events
     TCanvas *c2 = new TCanvas("c2", "Residual Overlay", 900, 650);
     c2->SetLeftMargin(0.13);
     c2->SetBottomMargin(0.13);
@@ -240,7 +232,6 @@ void Methodcomparison() {
     for (auto h : {hResCalo, hResQE, hResBDT}) h->SetLineWidth(2);
     hResBDT->SetLineStyle(2);
 
-    // FIX APPLIED HERE: std::max
     double maxRes = std::max({hResCalo->GetMaximum(),
                               hResQE->GetMaximum(),
                               hResBDT->GetMaximum()});
@@ -264,7 +255,7 @@ void Methodcomparison() {
 
     c2->SaveAs("Comparison_Residuals.png");
 
-    // PLOT 3: Per-bin RMS and bias (FIX iv, numerical)
+    // Plot 3: bias and RMS in each energy bin
     // Project the 2D (residual, true E) histogram into slices of true E
     // and compute mean (bias) and RMS in each slice for each method.
     TH2 *h2Calo = s2DCalo.ToTH2(pot);
@@ -356,7 +347,7 @@ void Methodcomparison() {
 
     c3->SaveAs("Comparison_BinStats.png");
 
-    // PLOT 4: Physics-range residuals (FIX vi)
+    // Plot 4: residuals between 1 and 5 GeV
     // Restrict to events with true E in [1, 5] GeV (the DUNE beam core)
     // to see whether regression-to-the-mean affects the in-beam events
     // or only rare outliers above ~5 GeV.
@@ -387,7 +378,6 @@ void Methodcomparison() {
     for (auto h : {hBDTIn, hCaloIn, hQEIn}) h->SetLineWidth(2);
     hBDTIn->SetLineStyle(2);
 
-    // FIX APPLIED HERE: std::max
     double maxIn = std::max({hBDTIn->GetMaximum(), hCaloIn->GetMaximum(), hQEIn->GetMaximum()});
     hCaloIn->SetMaximum(maxIn * 1.3);
     hCaloIn->GetXaxis()->SetTitle("(E_{reco} - E_{true}) / E_{true}");
@@ -411,10 +401,10 @@ void Methodcomparison() {
 
     std::cout << "\n=== DONE ===" << std::endl;
     std::cout << "Output files:" << std::endl;
-    std::cout << "  Comparison_Spectra.png          (Fix i: 0-10 GeV, labelled)" << std::endl;
-    std::cout << "  Comparison_Residuals.png        (Fix iv: overlay on same events)" << std::endl;
-    std::cout << "  Comparison_BinStats.png         (Fix iv: per-bin bias and RMS)" << std::endl;
-    std::cout << "  Comparison_InBeamResiduals.png  (Fix vi: in-beam residuals only)" << std::endl;
+    std::cout << "  Comparison_Spectra.png          (0-10 GeV)" << std::endl;
+    std::cout << "  Comparison_Residuals.png        (overlay on same events)" << std::endl;
+    std::cout << "  Comparison_BinStats.png         (per-bin bias and RMS)" << std::endl;
+    std::cout << "  Comparison_InBeamResiduals.png  (in-beam residuals only)" << std::endl;
 
     delete reader;
 }

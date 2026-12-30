@@ -1,11 +1,6 @@
 // To run this: cafe TrainTestResidual.C
 //
-// This script addresses marker fix (ii) from the ML section feedback:
-//   (ii) Residual histogram overlay of train vs test, with RMS/mean for each.
-//
-// Produces a single clean plot comparing the BDT's fractional residual
-// distribution on the training files (that it learned from) against the
-// test files (that it never saw during training).
+// Checks for overfitting by comparing BDT residuals on training and test files.
 //
 // Requires: trained BDT weights at dataset/weights/DuneEnergyReco_BDTG.weights.xml
 
